@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Shop Trùng Khánh — VIP</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <div class="brand">🛍 <span>Shop Trùng Khánh</span></div>
+      <div class="search-cart">
+        <input id="searchInput" type="search" placeholder="Tìm sản phẩm, ví dụ: áo thun..." />
+        <button id="cartBtn" class="cart-btn">
+          🧺 <span id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-text">
+        <h1>Chào mừng đến với <span class="rainbow-text">Shop Trùng Khánh</span></h1>
+        <p>Thời trang & phụ kiện — chất lượng, giá hợp lý.</p>
+        <div class="hero-badges">
+          <span class="badge">Miễn phí giao hàng</span>
+          <span class="badge">Đổi trả trong 7 ngày</span>
+          <span class="badge">Hỗ trợ 24/7</span>
+        </div>
+      </div>
+      <div class="hero-cta">
+        <a id="viewProductsBtn" class="btn">Xem sản phẩm</a>
+      </div>
+    </section>
+
+    <section class="controls">
+      <div class="filter-group">
+        <label for="categorySelect">Danh mục:</label>
+        <select id="categorySelect">
+          <option value="all">Tất cả</option>
+          <option value="ao">Áo</option>
+          <option value="quan">Quần</option>
+          <option value="phukien">Phụ kiện</option>
+        </select>
+      </div>
+      <div class="sort-group">
+        <label for="sortSelect">Sắp xếp:</label>
+        <select id="sortSelect">
+          <option value="default">Mặc định</option>
+          <option value="price-asc">Giá: thấp → cao</option>
+          <option value="price-desc">Giá: cao → thấp</option>
+        </select>
+      </div>
+    </section>
+
+    <section id="products" class="products-grid" aria-live="polite">
+      <!-- products injected here -->
+    </section>
+
+    <section class="about">
+      <h2 class="section-title"><span class="icon">✨</span> Về Shop Trùng Khánh</h2>
+      <p>Shop chuyên quần áo & phụ kiện trẻ trung, chất lượng. Hỗ trợ đổi trả và giao hàng toàn quốc.</p>
+    </section>
+  </main>
+
+  <!-- Cart Drawer -->
+  <aside id="cartDrawer" class="cart-drawer" aria-hidden="true">
+    <div class="cart-header">
+      <h3>Giỏ hàng</h3>
+      <button id="closeCart" aria-label="Đóng giỏ">✕</button>
+    </div>
+    <div id="cartItems" class="cart-items">
+      <!-- items -->
+    </div>
+    <div class="cart-footer">
+      <div class="totals">
+        <div>Tổng: <strong id="cartTotal">0₫</strong></div>
+      </div>
+      <div class="cart-actions">
+        <button id="clearCart" class="btn outline">Xóa hết</button>
+        <button id="checkoutBtn" class="btn">Thanh toán</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Product Modal -->
+  <div id="productModal" class="modal" aria-hidden="true">
+    <div class="modal-content">
+      <button id="closeModal" class="modal-close" aria-label="Đóng">✕</button>
+      <div class="modal-body">
+        <img id="modalImg" src="" alt="" />
+        <div class="modal-info">
+          <h3 id="modalTitle"></h3>
+          <p id="modalPrice" class="price"></p>
+          <p id="modalDesc"></p>
+          <div class="modal-actions">
+            <input id="modalQty" type="number" min="1" value="1" />
+            <button id="modalAdd" class="btn">Thêm vào giỏ</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      &copy; <span id="year"></span> Shop Trùng Khánh — Thiết kế bởi bạn
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
